@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una sorpresa para Tatiana 🦁</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f9f8f7; --sage:#cad1ac; --sky:#c0dffc; --blue:#5b84b1; --brown:#8a5a2b; --gold:#f4c26b; --ink:#2f4560; --card:#ffffffcc;
+  color-scheme: light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#1f2a38; --sage:#7d855f; --sky:#35506d; --blue:#a9c8ee; --brown:#e2b98a; --ink:#e8eef6; --card:#2b3a4dcc; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --bg:#1f2a38; --sage:#7d855f; --sky:#35506d; --blue:#a9c8ee; --brown:#e2b98a; --ink:#e8eef6; --card:#2b3a4dcc; color-scheme:dark; }
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:'Quicksand',system-ui,sans-serif;overflow-x:hidden}
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.cloud{position:absolute;width:150px;height:56px;background:var(--sky);border-radius:60px;opacity:.85;animation:drift 22s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:var(--sky);border-radius:50%}
+.cloud::before{width:70px;height:70px;top:-34px;left:22px}
+.cloud::after{width:50px;height:50px;top:-22px;left:76px}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(120vw)}}
+.star{position:absolute;color:var(--gold);animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35;transform:scale(.7) rotate(15deg)}}
+main{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 18px}
+.screen{display:none;width:100%;max-width:440px;text-align:center;background:var(--card);backdrop-filter:blur(6px);border-radius:28px;padding:34px 24px;box-shadow:0 10px 40px #5b84b122}
+.screen.on{display:block;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.88)}}
+.script{font-family:'Fredoka','Quicksand',system-ui,sans-serif;font-weight:600;color:var(--blue);line-height:1.1}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+h1{margin:6px 0 10px;font-size:2.7rem}
+p{margin:0 0 14px;line-height:1.5}
+.big{font-size:5rem;display:block;margin-bottom:4px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.btn{font:700 1.05rem 'Quicksand',system-ui,sans-serif;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;background:var(--blue);color:#fff;text-decoration:none;display:inline-block;transition:transform .2s}
+.btn:active{transform:scale(.95)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.alt{background:var(--sage);color:#2f3a1c}
+#yes{transition:font-size .25s,padding .25s}
+#no{background:transparent;color:var(--ink);border:2px solid var(--sage);transition:left .25s,top .25s}
+.row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:18px;min-height:70px}
+#hint{min-height:1.5em;font-size:.95rem;color:var(--brown);margin-top:12px}
+.date{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 0;font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:.08em}
+.date span{border-top:2px solid var(--blue);border-bottom:2px solid var(--blue);padding:8px 10px;font-weight:600;font-size:1.05rem}
+.date b{font-size:3.4rem;color:var(--blue);line-height:1}
+.date small{display:block;font-size:.8rem}
+.name{font-size:2.1rem;color:var(--brown)}
+.small{font-size:.82rem;opacity:.8}
+.stack{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:16px}
+#confetti{position:fixed;inset:0;z-index:5;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cloud,.star,.big{animation:none}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<main>
+  <section class="screen on" id="s1">
+    <span class="big">💌</span>
+    <h1 class="script">Tati…</h1>
+    <p>Oye, te dejaron un mensajito especial. Antes de abrirlo, ponte cómoda y prepara tu mejor sonrisa 😄</p>
+    <button class="btn" id="open">Ábrelo aquí</button>
+  </section>
+
+  <section class="screen" id="s2">
+    <span class="big">🦁</span>
+    <h1 class="script">Tati</h1>
+    <p>Responde a la siguiente pregunta:</p>
+    <p class="serif" style="font-size:1.45rem;font-weight:600">¿Aceptas venir a una reunión especial?</p>
+    <div class="row" id="row">
+      <button class="btn" id="yes">¡Obvio que sí!</button>
+      <button class="btn" id="no">No</button>
+    </div>
+    <div id="hint" aria-live="polite"></div>
+  </section>
+
+  <section class="screen" id="s3">
+    <p class="serif" style="letter-spacing:.12em;margin-bottom:2px">¡SORPRESA! ACOMPÁÑANOS A CELEBRAR</p>
+    <p class="serif" style="letter-spacing:.14em;margin-bottom:0">BABY SHOWER</p>
+    <h1 class="script" style="font-size:3.6rem;margin:4px 0">Tadeo</h1>
+    <p class="serif" style="letter-spacing:.1em;margin-bottom:0">EN HONOR A SU MAMI:</p>
+    <div class="script name">Tatiana Obregón</div>
+    <div style="font-size:4rem;margin:6px 0 0">🦁</div>
+    <div class="date"><span>JUEVES</span><div><small>DICIEMBRE</small><b>10</b></div><span>6:00 PM</span></div>
+    <p class="serif" style="font-size:1.2rem;font-weight:600;margin-bottom:2px">Las Bolena · Tea Room &amp; Restaurant</p>
+    <p class="serif" style="font-size:1.1rem">📍 Av. Reducto 1290, Miraflores</p>
+    <div class="stack">
+      <a class="btn" href="https://maps.app.goo.gl/jocCF4DWYUDDgVMg8" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn alt" id="wa" href="#" target="_blank" rel="noopener">Escríbeme si ya viste el mensaje :)</a>
+      <button class="btn alt" id="again" style="background:transparent;border:2px solid var(--sage);color:var(--ink)">Otra lluvia de confeti</button>
+    </div>
+    <p class="serif" style="margin-top:18px;font-size:1.6rem;font-weight:600">¡Te esperamos, Tati! 💙</p>
+  </section>
+</main>
+
+<script>
+// ✏️ Pon aquí el número de la organizadora con código de país, sin + ni espacios (ej. "51999999999").
+// Si lo dejas vacío, WhatsApp abre el mensaje listo para elegir contacto.
+var WHATSAPP = "51996720406";
+var MSG = "¡Ya vi el mensaje!";
+
+var $ = function(id){return document.getElementById(id)};
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});$(id).classList.add('on')}
+
+// cielo decorativo
+var sky=$('sky');
+for(var i=0;i<3;i++){var c=document.createElement('div');c.className='cloud';c.style.top=(8+i*24)+'%';c.style.animationDelay=(-i*8)+'s';c.style.animationDuration=(20+i*6)+'s';sky.appendChild(c)}
+for(var j=0;j<9;j++){var s=document.createElement('div');s.className='star';s.textContent='★';s.style.left=(Math.random()*95)+'%';s.style.top=(Math.random()*90)+'%';s.style.fontSize=(14+Math.random()*16)+'px';s.style.animationDelay=(Math.random()*3)+'s';sky.appendChild(s)}
+
+$('open').onclick=function(){show('s2')};
+
+// botón "No" travieso
+var tries=0, yes=$('yes'), no=$('no');
+var lines=["¿Segura, Tati? Mira que habrá bocaditos 🥪","Ese botón está medio resbaloso, ¿no?","Casi, casi… pero no 😄","Tadeo ya está haciendo pucheros 🥺","Ya pues, no te hagas la difícil 😅","Uy, se escapó otra vez 🏃‍♀️","Dale al grande, ya, que hay regalito y recuerditos 🎁"];
+function dodge(e){
+  if(e){e.preventDefault()}
+  tries++;
+  no.style.position='fixed';
+  var w=window.innerWidth-no.offsetWidth-20, h=window.innerHeight-no.offsetHeight-20;
+  no.style.left=Math.max(10,Math.random()*w)+'px';
+  no.style.top=Math.max(10,Math.random()*h)+'px';
+  yes.style.fontSize=(1.05+tries*0.18)+'rem';
+  yes.style.padding=(14+tries*3)+'px '+(26+tries*5)+'px';
+  $('hint').textContent=lines[(tries-1)%lines.length];
+}
+no.addEventListener('mouseenter',dodge);
+no.addEventListener('touchstart',dodge,{passive:false});
+no.addEventListener('click',dodge);
+
+yes.onclick=function(){
+  show('s3');
+  $('wa').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(MSG);
+  boom();
+};
+$('again').onclick=boom;
+
+// confeti
+var cv=$('confetti'),cx=cv.getContext('2d'),parts=[],raf;
+function size(){cv.width=window.innerWidth;cv.height=window.innerHeight}
+size();window.addEventListener('resize',size);
+function boom(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cols=['#c0dffc','#cad1ac','#f4c26b','#5b84b1','#e2b98a'];
+  for(var i=0;i<140;i++){parts.push({x:cv.width/2,y:cv.height*0.45,vx:(Math.random()-0.5)*14,vy:-Math.random()*14-4,r:4+Math.random()*5,c:cols[i%5],a:Math.random()*6,va:(Math.random()-0.5)*0.4,life:150+Math.random()*60})}
+  if(!raf)loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(function(p){return p.life>0});
+  parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=0.28;p.vx*=0.99;p.a+=p.va;p.life--;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=Math.min(1,p.life/40);cx.fillStyle=p.c;cx.fillRect(-p.r,-p.r/2,p.r*2,p.r);cx.restore()});
+  raf=parts.length?requestAnimationFrame(loop):0;
+}
+</script>
+</body>
+</html>
